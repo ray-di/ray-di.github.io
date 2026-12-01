@@ -53,13 +53,13 @@ $this->bind(TransactionLogInterface::class)->toProvider(DatabaseTransactionLogPr
 
 ## EnvProvider
 
-`EnvProvider` supplies the value of an environment variable. Pass the variable name as the second argument of `toProvider()`:
+`EnvProvider` (Ray.Di 2.25.0 or later) supplies the value of an environment variable. Pass the variable name as the second argument of `toProvider()`:
 
 ```php
 $this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');
 ```
 
-The variable is read each time the dependency is requested, so the binding holds only its name. Use it for secrets: a value bound with `toInstance()` is printed in `bindings.md` and `(string) $module` and is stored in a serialized or compiled injector. An unset variable throws `Ray\Di\Exception\EnvNotFound`.
+The variable is read when the provider is called, so the binding holds only its name. A singleton binding calls the provider once and keeps the value. Use it for secrets: a value bound with `toInstance()` is printed in `bindings.md` and `(string) $module` and is stored in a serialized or compiled injector. An unset variable throws `Ray\Di\Exception\EnvNotFound`.
 
 ## Injection Point
 
