@@ -80,9 +80,9 @@ $this->bind(\PDO::class)->toConstructor(
   ]
 )->in(Scope::SINGLETON);
 $this->bind()->annotatedWith('pdo_dsn')->toInstance($dsn);
-$this->bind()->annotatedWith('pdo_username')->toInstance(getenv('db_user'));
-$this->bind()->annotatedWith('pdo_password')->toInstance(getenv('db_password'));
+$this->bind()->annotatedWith('pdo_username')->toProvider(EnvProvider::class, 'DB_USER');
+$this->bind()->annotatedWith('pdo_password')->toProvider(EnvProvider::class, 'DB_PASSWORD');
 ```
 
 Since no argument of PDO has a type, it binds with the `Name Binding` of the second argument of the `toConstructor()` method.
-In the above example, the variable `username` is given the identifier `pdo_username`, and `toInstance` binds the value of the environment variable.
+In the above example, the variable `username` is given the identifier `pdo_username`, and [`EnvProvider`](provider_bindings.html#envprovider) supplies the value of the environment variable.

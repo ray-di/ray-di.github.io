@@ -87,11 +87,11 @@ $this->bind(\PDO::class)->toConstructor(
 )->in(Scope::SINGLETON);
 
 $this->bind()->annotatedWith('pdo_dsn')->toInstance($dsn);
-$this->bind()->annotatedWith('pdo_username')->toInstance(getenv('db_user'));
-$this->bind()->annotatedWith('pdo_password')->toInstance(getenv('db_password'));
+$this->bind()->annotatedWith('pdo_username')->toProvider(EnvProvider::class, 'DB_USER');
+$this->bind()->annotatedWith('pdo_password')->toProvider(EnvProvider::class, 'DB_PASSWORD');
 ```
 
 PDOのコンストラクター引数は`$dsn`、`$username`などstring型の値を受け取り、その束縛を区別するために識別子が必要です。しかしPDOはPHP自体のビルトインクラスなのでアトリビュートを加えることができません。
 
 `toConstructor()`の第2引数の`$name`で識別子(qualifier)を指定します。その識別子に対してあらためて束縛を行います。
-上記の例では`username`という変数に`pdo_username`という識別子を与え、`toInstance`で環境変数の値を束縛しています。
+上記の例では`username`という変数に`pdo_username`という識別子を与え、[`EnvProvider`](provider_bindings.html#envprovider)で環境変数の値を束縛しています。

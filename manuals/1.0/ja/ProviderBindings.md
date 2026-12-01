@@ -51,6 +51,16 @@ class DatabaseTransactionLogProvider implements ProviderInterface
 $this->bind(TransactionLogInterface::class)->toProvider(DatabaseTransactionLogProvider::class);
 ```
 
+## EnvProvider
+
+`EnvProvider`は環境変数の値を供給します。`toProvider()`の第2引数に変数名を渡します。
+
+```php
+$this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');
+```
+
+変数は依存が要求されるたびに読まれるので、束縛が持つのは変数名だけです。シークレットの束縛に使います。`toInstance()`で束縛した値は`bindings.md`と`(string) $module`に出力され、シリアライズまたはコンパイルしたインジェクターにも保存されます。変数が未設定のときは`Ray\Di\Exception\EnvNotFound`が投げられます。
+
 ## インジェクションポイント
 
 `InjectionPoint`オブジェクトは、注入が行われる箇所（インジェクションポイント）のメタ情報を保持するクラスです。プロバイダーは、注入箇所のクラス名や変数名などのインジェクションポイントのメタデータを使って依存インスタンスを作成する事ができます。
