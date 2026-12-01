@@ -53,13 +53,13 @@ $this->bind(TransactionLogInterface::class)->toProvider(DatabaseTransactionLogPr
 
 ## EnvProvider
 
-`EnvProvider`（Ray.Di 2.25.0以降。PHP 8.2以上が必要）は環境変数の値を供給します。`toProvider()`の第2引数に変数名を渡します。
+`EnvProvider`は環境変数の値を供給します。`toProvider()`の第2引数に変数名を渡します。
 
 ```php
 $this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');
 ```
 
-変数はプロバイダーが呼ばれたときに読まれるので、束縛が持つのは変数名だけです。シングルトンの束縛ではプロバイダーは1度だけ呼ばれ、その値が保持されます。シークレットの束縛に使います。`toInstance()`で束縛した値は`bindings.md`と`(string) $module`に出力され、シリアライズまたはコンパイルしたインジェクターにも保存されます。変数が未設定のときは`Ray\Di\Exception\EnvNotFound`が投げられます。
+変数はプロバイダーが呼ばれたときに読まれるので、束縛が持つのは変数名だけです。シークレットの束縛に使います。`toInstance()`で束縛した値は`bindings.md`と`(string) $module`に出力され、シリアライズまたはコンパイルしたインジェクターにも保存されます。変数が未設定のときは`Ray\Di\Exception\EnvNotFound`が投げられます。
 
 ## インジェクションポイント
 

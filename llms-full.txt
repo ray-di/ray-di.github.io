@@ -1,6 +1,6 @@
 # Ray.Di -- Comprehensive LLM Reference
 
-Ray.Di is a PHP dependency injection framework inspired by Google Guice. It resolves dependencies at compile time via code generation, supports AOP method interception, and requires PHP 7.2+. Install with `composer require ray/di ^2.0`.
+Ray.Di is a PHP dependency injection framework inspired by Google Guice. It resolves dependencies at compile time via code generation, supports AOP method interception, and requires PHP 8.2+. Install with `composer require ray/di ^2.0`.
 
 Key imports used throughout:
 
@@ -143,7 +143,7 @@ Providers can have their own injected dependencies (like `$connection` above).
 
 ### EnvProvider -- Environment Variables and Secrets
 
-`EnvProvider` (Ray.Di 2.25.0+, which requires PHP 8.2+) reads the environment variable named by the provider context on each `get()`. The binding holds the variable name, never the value. An unset variable throws `EnvNotFound`. In `Scope::SINGLETON`, `get()` runs once.
+`EnvProvider` reads the environment variable named by the provider context on each `get()`. The binding holds the variable name, never the value. An unset variable throws `EnvNotFound`.
 
 ```php
 $this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');
