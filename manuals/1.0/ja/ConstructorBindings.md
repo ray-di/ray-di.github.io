@@ -95,3 +95,4 @@ PDOのコンストラクター引数は`$dsn`、`$username`などstring型の値
 
 `toConstructor()`の第2引数の`$name`で識別子(qualifier)を指定します。その識別子に対してあらためて束縛を行います。
 上記の例では`username`という変数に`pdo_username`という識別子を与え、[`EnvProvider`](provider_bindings.html#envprovider)で環境変数の値を束縛しています。
+`EnvProvider`を使うと、束縛が持つのは環境変数の名前だけになります。値はPDOが作られるときに読まれるので、`toInstance()`で束縛した値のように`bindings.md`やキャッシュしたインジェクターにパスワードが書き出されることがありません。

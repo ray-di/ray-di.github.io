@@ -86,3 +86,4 @@ $this->bind()->annotatedWith('pdo_password')->toProvider(EnvProvider::class, 'DB
 
 Since no argument of PDO has a type, it binds with the `Name Binding` of the second argument of the `toConstructor()` method.
 In the above example, the variable `username` is given the identifier `pdo_username`, and [`EnvProvider`](provider_bindings.html#envprovider) supplies the value of the environment variable.
+With `EnvProvider` the binding holds only the name of the environment variable. The value is read when PDO is created, so the password is never written to `bindings.md` or to a cached injector, as a `toInstance()` value would be.

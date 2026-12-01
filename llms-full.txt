@@ -208,6 +208,8 @@ $this->bind()->annotatedWith('pdo_username')->toProvider(EnvProvider::class, 'DB
 $this->bind()->annotatedWith('pdo_password')->toProvider(EnvProvider::class, 'DB_PASSWORD');
 ```
 
+The credentials use `EnvProvider` so the binding holds only the variable name; the value is read when PDO is created.
+
 ### With Setter Injection and PostConstruct
 
 ```php
