@@ -334,7 +334,7 @@ Business logic such as `OrderService` and `UserService` depends only on `LoggerI
 
 References to environment variables (`$_ENV` or `getenv()`) and environment-dependent conditional branching should be limited to module selection at the entry point (composition root). You must not reference environment variables inside modules or Providers, or write conditionals such as `if ($_ENV['APP_ENV'] === 'production')`.
 
-This principle concerns choosing behavior by environment. A value that differs per environment, such as a password, is bound with [`EnvProvider`](../../provider_bindings.html#envprovider): the binding names the variable and contains no branching.
+The one exception is [`EnvProvider`](../../provider_bindings.html#envprovider), the provider Ray.Di supplies for a value that differs per environment, such as a password. It reads the variable named in the binding and contains no branching; the principle concerns choosing behavior by environment.
 
 The Google Guice documentation, [Avoid Conditional Logic in Modules](https://github.com/google/guice/wiki/AvoidConditionalLogicInModules), states this principle clearly as well. Bringing environment-dependent conditionals into a module raises cyclomatic complexity and increases the number of code paths. The more conditionals you add, the harder it becomes to test every path, and you create conditions that "run only in production" or "run only in development." Code tested in only one environment becomes a breeding ground for bugs that occur only in production.
 
