@@ -143,7 +143,7 @@ Providers can have their own injected dependencies (like `$connection` above).
 
 ### EnvProvider -- Environment Variables and Secrets
 
-`EnvProvider` (Ray.Di 2.25.0+) reads the environment variable named by the provider context on each `get()`. The binding holds the variable name, never the value. An unset variable throws `EnvNotFound`. In `Scope::SINGLETON`, `get()` runs once.
+`EnvProvider` (Ray.Di 2.25.0+, which requires PHP 8.2+) reads the environment variable named by the provider context on each `get()`. The binding holds the variable name, never the value. An unset variable throws `EnvNotFound`. In `Scope::SINGLETON`, `get()` runs once.
 
 ```php
 $this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');

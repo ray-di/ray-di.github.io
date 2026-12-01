@@ -53,7 +53,7 @@ $this->bind(TransactionLogInterface::class)->toProvider(DatabaseTransactionLogPr
 
 ## EnvProvider
 
-`EnvProvider`（Ray.Di 2.25.0以降）は環境変数の値を供給します。`toProvider()`の第2引数に変数名を渡します。
+`EnvProvider`（Ray.Di 2.25.0以降。PHP 8.2以上が必要）は環境変数の値を供給します。`toProvider()`の第2引数に変数名を渡します。
 
 ```php
 $this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');

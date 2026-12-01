@@ -53,7 +53,7 @@ $this->bind(TransactionLogInterface::class)->toProvider(DatabaseTransactionLogPr
 
 ## EnvProvider
 
-`EnvProvider` (Ray.Di 2.25.0 or later) supplies the value of an environment variable. Pass the variable name as the second argument of `toProvider()`:
+`EnvProvider` (Ray.Di 2.25.0 or later, which requires PHP 8.2) supplies the value of an environment variable. Pass the variable name as the second argument of `toProvider()`:
 
 ```php
 $this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');
