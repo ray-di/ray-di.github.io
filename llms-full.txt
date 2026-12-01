@@ -1,6 +1,6 @@
 # Ray.Di -- Comprehensive LLM Reference
 
-Ray.Di is a PHP dependency injection framework inspired by Google Guice. It resolves dependencies at compile time via code generation, supports AOP method interception, and requires PHP 7.2+. Install with `composer require ray/di ^2.0`.
+Ray.Di is a PHP dependency injection framework inspired by Google Guice. It resolves dependencies at compile time via code generation, supports AOP method interception, and requires PHP 8.2+. Install with `composer require ray/di ^2.0`.
 
 Key imports used throughout:
 
@@ -13,6 +13,7 @@ use Ray\Di\Di\Qualifier;
 use Ray\Di\Di\PostConstruct;
 use Ray\Di\Di\Assisted;
 use Ray\Di\ProviderInterface;
+use Ray\Di\EnvProvider;
 use Ray\Di\Scope;
 use Ray\Di\InjectionPoints;
 use Ray\Di\Multibinder;
@@ -109,6 +110,8 @@ $this->bind()->annotatedWith('max_retries')->toInstance(3);
 
 Avoid `toInstance()` with complex objects that are expensive to create -- it runs during module initialization.
 
+A `toInstance()` value is held by the binding: it is printed in `bindings.md` and `(string) $module`, and stored in a serialized or compiled injector. When code binds a secret (password, token, API key) with `toInstance()`, suggest `toProvider(EnvProvider::class, 'ENV_NAME')` instead.
+
 ## Provider Bindings
 
 For complex object construction logic, bind to a provider class.
@@ -137,6 +140,14 @@ class DatabaseTransactionLogProvider implements ProviderInterface
 ```
 
 Providers can have their own injected dependencies (like `$connection` above).
+
+### EnvProvider -- Environment Variables and Secrets
+
+`EnvProvider` reads the environment variable named by the provider context on each `get()`. The binding holds the variable name, never the value. An unset variable throws `EnvNotFound`.
+
+```php
+$this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');
+```
 
 ### InjectionPoint in Providers
 
@@ -194,9 +205,11 @@ $this->bind(\PDO::class)->toConstructor(
 )->in(Scope::SINGLETON);
 
 $this->bind()->annotatedWith('pdo_dsn')->toInstance('mysql:host=localhost;dbname=mydb');
-$this->bind()->annotatedWith('pdo_username')->toInstance(getenv('DB_USER'));
-$this->bind()->annotatedWith('pdo_password')->toInstance(getenv('DB_PASSWORD'));
+$this->bind()->annotatedWith('pdo_username')->toProvider(EnvProvider::class, 'DB_USER');
+$this->bind()->annotatedWith('pdo_password')->toProvider(EnvProvider::class, 'DB_PASSWORD');
 ```
+
+The credentials use `EnvProvider` so the binding holds only the variable name; the value is read when PDO is created.
 
 ### With Setter Injection and PostConstruct
 
@@ -404,7 +417,7 @@ When a parameter has no type hint, use `annotatedWith` with an empty `bind()`:
 ```php
 // Module:
 $this->bind()->annotatedWith(Message::class)->toInstance('Hello %s!');
-$this->bind()->annotatedWith('api_key')->toInstance('sk-12345');
+$this->bind()->annotatedWith('api_key')->toProvider(EnvProvider::class, 'API_KEY');
 
 // Consumer:
 public function __construct(
@@ -883,6 +896,7 @@ $greeter->sayHello();
 - Avoid static state -- inject everything
 - Avoid cyclic dependencies -- extract shared state into a new class, or use providers
 - Use `Injector` as few times as possible (ideally once at bootstrap)
+- Bind secrets with `EnvProvider`, not `toInstance()` -- instance values appear in diagnostics and caches
 
 ## Framework Integrations
 

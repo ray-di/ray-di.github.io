@@ -51,6 +51,16 @@ Finally we bind to the provider using the `toProvider()` method:
 $this->bind(TransactionLogInterface::class)->toProvider(DatabaseTransactionLogProvider::class);
 ```
 
+## EnvProvider
+
+`EnvProvider` supplies the value of an environment variable. Pass the variable name as the second argument of `toProvider()`:
+
+```php
+$this->bind()->annotatedWith('db_pass')->toProvider(EnvProvider::class, 'DB_PASS');
+```
+
+The variable is read when the provider is called, so the binding holds only its name. Use it for secrets: a value bound with `toInstance()` is printed in `bindings.md` and `(string) $module` and is stored in a serialized or compiled injector. An unset variable throws `Ray\Di\Exception\EnvNotFound`.
+
 ## Injection Point
 
 An **InjectionPoint** is a class that has information about an injection point.
